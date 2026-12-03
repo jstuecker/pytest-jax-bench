@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pytest-jax-bench"
-version = "0.5.0"
+version = "0.5.1"
 description = "Pytest plugin to profile jitted JAX functions (compile time, runtime, memory)."
 readme = "README.md"
 authors = [{ name = "Jens Stücker", email = "jens.stuecker@univie.ac.at" }]

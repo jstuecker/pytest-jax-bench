@@ -112,8 +112,13 @@ def hlo_to_svg_text(hlo_text: str):
     from graphviz import Source
 
     # Parse HLO text -> XLA HloModule, then emit DOT and render to SVG
-    mod = xc._xla.hlo_module_from_text(hlo_text)
-    dot = xc._xla.hlo_module_to_dot_graph(mod)
+    # Newer jaxlib exposes HLO helpers through xla_client.hlo; older
+    # releases keep them on the private _xla extension.
+    hlo = getattr(xc, "hlo", None)
+    if hlo is None:
+        hlo = xc._xla
+    mod = hlo.hlo_module_from_text(hlo_text)
+    dot = hlo.hlo_module_to_dot_graph(mod)
     svg_bytes = Source(dot).pipe(format="svg")
 
     if isinstance(svg_bytes, bytes):
